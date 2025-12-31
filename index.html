@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Attendance Planner</title>
+  <meta name="description" content="Offline-first personal attendance planner. Honest, transparent, student-controlled." />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar hidden">
+    <div class="sidebar-header">
+      <h2>Attendance Planner</h2>
+      <p class="muted">Decision support, not authority.</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button onclick="UI.showOverview()">Overview</button>
+      <button onclick="UI.openActiveSubject()">Active subject</button>
+      <button onclick="UI.openTimetable()">Timetable</button>
+      <button onclick="UI.openSettings()">Settings</button>
+    </nav>
+
+    <div class="sidebar-info">
+      <p>📘 Logs only what you mark</p>
+      <p>🧮 All numbers are derived</p>
+      <p>🔒 Offline • LocalStorage</p>
+    </div>
+
+    <div class="sidebar-footer">
+      <button onclick="Data.export()">Export backup</button>
+      <button onclick="Data.import()">Import backup</button>
+    </div>
+  </aside>
+
+  <!-- App Shell -->
+  <div class="app">
+    <header class="topbar">
+      <button class="icon" onclick="UI.toggleSidebar()">☰</button>
+      <h1>Attendance</h1>
+    </header>
+
+    <!-- Screens -->
+    <main id="screen"></main>
+  </div>
+
+  <input type="file" id="importFile" accept=".json" hidden />
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* ================================
+   CORE DESIGN — CLARITY FIRST
+   ================================ */
+:root {
+  --bg: #ffffff;
+  --fg: #0b0b0b;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+
+  --green: #16a34a;
+  --yellow: #ca8a04;
+  --red: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.icon {
+  font-size: 20px;
+  background: none;
+  border: none;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 260px;
+  background: #fafafa;
+  border-right: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10;
+}
+
+.sidebar.hidden { display: none; }
+
+.sidebar-nav button,
+.sidebar-footer button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 6px;
+}
+
+.sidebar-info {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Main */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.card {
+  border: 1px solid var(--border);
+  padding: 16px;
+  margin: 12px;
+}
+
+.card.clickable { cursor: pointer; }
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.green { background: var(--green); color: var(--green); }
+.yellow { background: var(--yellow); color: var(--yellow); }
+.red { background: var(--red); color: var(--red); }
+
+.muted { color: var(--muted); }
+
+button.action {
+  padding: 10px;
+  margin-right: 6px;
+}
